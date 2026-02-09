@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 84% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 84% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 84% 5%;
+
+    --primary: 152 69% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 84% 5%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 152 69% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 152 69% 47%;
+
+    --radius: 0.75rem;
+
+    /* WebSys brand tokens */
+    --whatsapp: 152 69% 47%;
+    --whatsapp-foreground: 0 0% 100%;
+    
+    --sidebar-bg: 0 0% 100%;
+    --sidebar-foreground: 222 84% 5%;
+    --sidebar-muted: 210 40% 96.1%;
+    --sidebar-accent: 152 69% 47%;
+    
+    --chat-inbound: 210 40% 96.1%;
+    --chat-outbound: 152 69% 47%;
+    --chat-bot: 152 69% 47%;
+    
+    --status-new: 217 91% 60%;
+    --status-active: 25 95% 53%;
+    --status-engaged: 270 60% 60%;
+    --status-closed: 152 69% 47%;
+
+    /* Super Admin badge */
+    --superadmin: 38 92% 50%;
+    --superadmin-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-primary: 152 69% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 69% 95%;
+    --sidebar-accent-foreground: 152 69% 30%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 152 69% 47%;
+  }
+
+  .dark {
+    --background: 222 84% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 84% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 84% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 152 69% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 152 69% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 152 69% 47%;
+
+    --sidebar-background: 222 84% 5%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 152 69% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 152 69% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .chat-bubble-inbound {
+    @apply bg-[hsl(var(--chat-inbound))] text-foreground rounded-2xl rounded-bl-md;
+  }
+  
+  .chat-bubble-outbound {
+    @apply bg-[hsl(var(--chat-outbound))] text-white rounded-2xl rounded-br-md;
+  }
+  
+  .chat-bubble-bot {
+    @apply bg-[hsl(var(--chat-bot))] text-white rounded-2xl rounded-bl-md;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--sidebar-accent-foreground))] transition-all duration-200 font-medium text-sm;
+  }
+  
+  .sidebar-item-active {
+    @apply bg-[hsl(var(--sidebar-accent))] text-[hsl(var(--sidebar-primary))] font-semibold;
+  }
+  
+  .lead-card {
+    @apply bg-card border border-border rounded-xl p-4 hover:shadow-lg transition-all duration-200 cursor-pointer;
+  }
+  
+  .lead-card-active {
+    @apply ring-2 ring-primary border-primary;
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .status-new {
+    @apply bg-[hsl(217_91%_95%)] text-[hsl(217_91%_40%)];
+  }
+  
+  .status-active {
+    @apply bg-[hsl(25_95%_95%)] text-[hsl(25_95%_40%)];
+  }
+
+  .status-engaged {
+    @apply bg-[hsl(270_60%_95%)] text-[hsl(270_60%_40%)];
+  }
+  
+  .status-closed {
+    @apply bg-[hsl(var(--primary)/0.1)] text-[hsl(var(--primary))];
+  }
+
+  /* WebSys Card Styles */
+  .websys-card {
+    @apply bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-200;
+  }
+
+  .websys-gradient {
+    @apply bg-gradient-to-br from-primary/5 via-background to-primary/10;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.2);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+}
